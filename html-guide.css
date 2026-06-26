@@ -1,0 +1,8 @@
+/* ===== HTML-GUIDE.CSS ===== */
+.tag-name.html-tag {
+    color: #ff6b35;
+}
+
+.tag-name.html-tag:hover {
+    text-decoration: underline;
+}

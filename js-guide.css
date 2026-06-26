@@ -1,0 +1,8 @@
+/* ===== JS-GUIDE.CSS ===== */
+.tag-name.js-item {
+    color: #f1c40f;
+}
+
+.tag-name.js-item:hover {
+    text-decoration: underline;
+}

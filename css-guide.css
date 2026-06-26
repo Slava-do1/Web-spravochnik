@@ -1,0 +1,8 @@
+/* ===== CSS-GUIDE.CSS ===== */
+.tag-name.css-prop {
+    color: #2980b9;
+}
+
+.tag-name.css-prop:hover {
+    text-decoration: underline;
+}

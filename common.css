@@ -1,0 +1,366 @@
+/* ===== COMMON.CSS ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-hover: #1c2333;
+    --text: #f0f6fc;
+    --text-secondary: #8b949e;
+    --border: #30363d;
+    --gold: #f0b90b;
+    --accent-html: #ff6b35;
+    --accent-css: #2980b9;
+    --accent-js: #f1c40f;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-top: 60px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== ШАПКА ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(13, 17, 23, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    padding: 10px 0;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.nav {
+    display: flex;
+    gap: 6px;
+}
+
+.nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.nav a:hover {
+    color: var(--text);
+    background: var(--bg-card);
+}
+
+.nav a.active {
+    color: var(--text);
+    background: var(--bg-card);
+}
+
+.nav a.active-html { border-bottom: 2px solid var(--accent-html); }
+.nav a.active-css { border-bottom: 2px solid var(--accent-css); }
+.nav a.active-js { border-bottom: 2px solid var(--accent-js); }
+
+/* ===== ГЕРОЙ ===== */
+.hero {
+    padding: 40px 0 20px;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.hero-title .highlight-html { color: var(--accent-html); }
+.hero-title .highlight-css { color: var(--accent-css); }
+.hero-title .highlight-js { color: var(--accent-js); }
+
+.hero-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* ===== ПОИСК ===== */
+.search-section {
+    padding: 12px 0 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.search-wrapper input {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+.search-wrapper input:focus {
+    border-color: var(--gold);
+}
+
+.search-wrapper input::placeholder {
+    color: var(--text-secondary);
+}
+
+#searchCount {
+    color: var(--text-secondary);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* ===== АЛФАВИТ ===== */
+.alpha-nav {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.alpha-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.alpha-btn {
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    text-decoration: none;
+}
+
+.alpha-btn:hover {
+    border-color: var(--gold);
+    color: var(--text);
+}
+
+/* ===== ТЕГИ / СВОЙСТВА ===== */
+.tags {
+    padding: 16px 0 40px;
+}
+
+.tag-section {
+    margin-bottom: 20px;
+}
+
+.tag-section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 10px;
+}
+
+.tag-section-title .count {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.tag-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 12px 20px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.2s;
+    align-items: center;
+}
+
+.tag-row:hover {
+    background: var(--bg-card);
+}
+
+.tag-name {
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: default;
+}
+
+.tag-name.html-tag { color: var(--accent-html); }
+.tag-name.css-prop { color: var(--accent-css); }
+.tag-name.js-item { color: var(--accent-js); }
+
+.tag-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.tag-row.hidden {
+    display: none;
+}
+
+/* ===== НЕТ РЕЗУЛЬТАТОВ ===== */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+}
+
+.no-results p {
+    font-size: 18px;
+}
+
+/* ===== ФУТЕР ===== */
+.footer {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    body {
+        padding-top: 95px;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav a {
+        font-size: 13px;
+        padding: 4px 10px;
+    }
+
+    .hero-title {
+        font-size: 26px;
+    }
+
+    .hero-desc {
+        font-size: 14px;
+    }
+
+    .search-wrapper {
+        flex-direction: column;
+        gap: 4px;
+        align-items: stretch;
+    }
+
+    #searchCount {
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .tag-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 10px 12px;
+    }
+
+    .tag-name {
+        font-size: 14px;
+    }
+
+    .tag-desc {
+        font-size: 13px;
+    }
+
+    .tag-section-title {
+        font-size: 17px;
+    }
+
+    .alpha-btn {
+        font-size: 12px;
+        padding: 3px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding-top: 90px;
+    }
+
+    .alpha-buttons {
+        gap: 3px;
+    }
+
+    .alpha-btn {
+        font-size: 11px;
+        padding: 2px 7px;
+    }
+
+    .tag-row {
+        padding: 8px 10px;
+    }
+
+    .tag-name {
+        font-size: 13px;
+    }
+
+    .tag-desc {
+        font-size: 12px;
+    }
+
+    .nav a {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+}

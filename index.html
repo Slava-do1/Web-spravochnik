@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-справочник | Ссылки</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            padding: 40px 0 60px;
+        }
+
+        .main-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px 24px;
+            text-align: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .main-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+
+        .main-card .icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .main-card h2 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .main-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .main-card.links-card .icon { color: var(--gold); }
+        .main-card.html-card .icon { color: #ff6b35; }
+        .main-card.css-card .icon { color: #2980b9; }
+        .main-card.js-card .icon { color: #f1c40f; }
+
+        .main-card.links-card:hover { border-color: var(--gold); }
+        .main-card.html-card:hover { border-color: #ff6b35; }
+        .main-card.css-card:hover { border-color: #2980b9; }
+        .main-card.js-card:hover { border-color: #f1c40f; }
+
+        .hero-small {
+            padding: 30px 0 10px;
+            text-align: center;
+        }
+
+        .hero-small h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .hero-small p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-top: 4px;
+        }
+
+        .links-section {
+            padding: 20px 0 40px;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .link-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .link-item:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+
+        .link-item .link-title {
+            font-weight: 600;
+            font-size: 15px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .link-item .link-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .link-item .link-url {
+            font-size: 12px;
+            color: var(--gold);
+            opacity: 0.6;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .link-item .link-badge {
+            display: inline-block;
+            font-size: 10px;
+            padding: 1px 10px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .link-badge.html { background: rgba(255,107,53,0.2); color: #ff6b35; }
+        .link-badge.css { background: rgba(41,128,185,0.2); color: #2980b9; }
+        .link-badge.js { background: rgba(241,196,15,0.2); color: #f1c40f; }
+        .link-badge.tools { background: rgba(46,204,113,0.2); color: #2ecc71; }
+
+        .section-title {
+            font-size: 20px;
+            color: var(--text);
+            margin: 24px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        @media (max-width: 600px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                padding: 20px 0 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Веб-<span>справочник</span></a>
+           <nav class="nav">
+                <a href="index.html">Главная</a>
+                <a href="html-guide.html">HTML</a>
+                <a href="css-guide.html">CSS</a>
+                <a href="js-guide.html">JavaScript</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-small">
+        <div class="container">
+            <h1>Полезные ссылки</h1>
+            <p>Сборник проверенных ресурсов для веб-разработчиков</p>
+        </div>
+    </section>
+
+    <!-- ===== ПОИСК ПО ССЫЛКАМ ===== -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Поиск ссылки..." autocomplete="off">
+                <span id="searchCount">Всего: 0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ССЫЛКИ ===== -->
+    <section class="links-section">
+        <div class="container">
+            <div class="links-grid" id="linksGrid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Веб-справочник — для тех, кто учится веб-разработке</p>
+        </div>
+    </footer>
+
+    <script src="common.js"></script>
+    <script>
+        // ===== ДАННЫЕ =====
+        const linksData = [
+            // HTML
+            { category: 'html', title: 'HTML на MDN', desc: 'Полный справочник по HTML от Mozilla', url: 'https://developer.mozilla.org/ru/docs/Web/HTML' },
+            { category: 'html', title: 'HTMLBook', desc: 'Самоучитель по HTML на русском', url: 'https://htmlbook.ru/' },
+            { category: 'html', title: 'W3Schools HTML', desc: 'Примеры и справочник по HTML', url: 'https://www.w3schools.com/html/' },
+            { category: 'html', title: 'HTML Academy', desc: 'Интерактивные курсы по HTML и вёрстке', url: 'https://htmlacademy.ru/' },
+            { category: 'html', title: 'DevDocs HTML', desc: 'Быстрый поиск по документации HTML', url: 'https://devdocs.io/html/' },
+            { category: 'html', title: 'HTML Reference', desc: 'Визуальный справочник по всем HTML-тегам', url: 'https://htmlreference.io/' },
+
+            // CSS
+            { category: 'css', title: 'CSS на MDN', desc: 'Полный справочник по CSS от Mozilla', url: 'https://developer.mozilla.org/ru/docs/Web/CSS' },
+            { category: 'css', title: 'CSS-Tricks', desc: 'Статьи, гайды и примеры по CSS', url: 'https://css-tricks.com/' },
+            { category: 'css', title: 'Flexbox Froggy', desc: 'Игра для изучения Flexbox', url: 'https://flexboxfroggy.com/' },
+            { category: 'css', title: 'Grid Garden', desc: 'Игра для изучения CSS Grid', url: 'https://cssgridgarden.com/' },
+            { category: 'css', title: 'Can I Use', desc: 'Проверка поддержки CSS в браузерах', url: 'https://caniuse.com/' },
+            { category: 'css', title: 'CSS Reference', desc: 'Визуальный справочник по CSS-свойствам', url: 'https://cssreference.io/' },
+
+            // JavaScript
+            { category: 'js', title: 'JavaScript на MDN', desc: 'Полный справочник по JavaScript от Mozilla', url: 'https://developer.mozilla.org/ru/docs/Web/JavaScript' },
+            { category: 'js', title: 'Learn JavaScript', desc: 'Самоучитель по JavaScript на русском', url: 'https://learn.javascript.ru/' },
+            { category: 'js', title: 'W3Schools JS', desc: 'Примеры и справочник по JavaScript', url: 'https://www.w3schools.com/js/' },
+            { category: 'js', title: 'Codewars', desc: 'Задачи для практики JavaScript', url: 'https://www.codewars.com/' },
+            { category: 'js', title: 'JavaScript30', desc: '30 проектов на JavaScript за 30 дней', url: 'https://javascript30.com/' },
+            { category: 'js', title: 'JavaScript.info', desc: 'Современный учебник по JavaScript', url: 'https://javascript.info/' },
+
+            // Инструменты
+            { category: 'tools', title: 'VS Code', desc: 'Редактор кода от Microsoft', url: 'https://code.visualstudio.com/' },
+            { category: 'tools', title: 'GitHub', desc: 'Хостинг и управление версиями кода', url: 'https://github.com/' },
+            { category: 'tools', title: 'Netlify', desc: 'Бесплатный хостинг для статических сайтов', url: 'https://www.netlify.com/' },
+            { category: 'tools', title: 'Google Fonts', desc: 'Бесплатные шрифты для сайтов', url: 'https://fonts.google.com/' },
+            { category: 'tools', title: 'Codepen', desc: 'Песочница для экспериментов с кодом', url: 'https://codepen.io/' },
+            { category: 'tools', title: 'Chrome DevTools', desc: 'Инструменты разработчика в Chrome', url: 'https://developer.chrome.com/docs/devtools/' }
+        ];
+
+        // ===== РЕНДЕР =====
+        const grid = document.getElementById('linksGrid');
+        const searchInput = document.getElementById('searchInput');
+        const searchCount = document.getElementById('searchCount');
+
+        function renderLinks(filter = '') {
+            const filtered = filter 
+                ? linksData.filter(link => 
+                    link.title.toLowerCase().includes(filter.toLowerCase()) ||
+                    link.desc.toLowerCase().includes(filter.toLowerCase()) ||
+                    link.category.includes(filter.toLowerCase())
+                )
+                : linksData;
+
+            searchCount.textContent = `Всего: ${filtered.length}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-secondary);">
+                        <p style="font-size:18px;">Ничего не найдено</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(link => `
+                <a href="${link.url}" target="_blank" class="link-item">
+                    <span class="link-badge ${link.category}">${link.category.toUpperCase()}</span>
+                    <span class="link-title">${link.title}</span>
+                    <span class="link-desc">${link.desc}</span>
+                    <span class="link-url">${link.url.replace(/^https?:\/\//, '')}</span>
+                </a>
+            `).join('');
+        }
+
+        // ===== ПОИСК =====
+        let searchTimeout;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                renderLinks(this.value);
+            }, 300);
+        });
+
+        renderLinks();
+        console.log('Ссылки загружены! Всего: ' + linksData.length);
+    </script>
+</body>
+</html>
